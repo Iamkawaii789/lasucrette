@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Past Orders - La Sucrette</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="modern.css">
+  <script src="script.js"></script>
+  <script src="app-shell.js"></script>
+</head>
+<body>
+<div id="cartMessage" class="toast"></div>
+<nav></nav>
+
+<main class="page-container">
+  <section class="page-head">
+    <p class="page-kicker">Orders</p>
+    <h1>Past Orders</h1>
+    <p>Tap any completed order to reopen its tracking history.</p>
+  </section>
+
+  <section class="panel order-page-panel">
+    <div id="pastOrdersList" class="orders-page-list"></div>
+  </section>
+</main>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()">X</button>
+  </div>
+  <div id="sidebarCartItems"></div>
+  <h4 id="sidebarTotal"></h4>
+  <button class="bubble-btn" onclick="goToCartPage()">Checkout</button>
+</div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+</body>
+</html>

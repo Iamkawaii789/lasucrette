@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Contact - La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+<script src="app-shell.js"></script>
+</head>
+<body>
+<div id="cartMessage" class="toast"></div>
+<nav></nav>
+
+<main class="page-container">
+  <section class="page-head">
+    <p class="page-kicker">Get In Touch</p>
+    <h1>Contact La Sucrette</h1>
+    <p>Questions about custom cakes, events, or your order? Send us a message and we will reply within the day.</p>
+  </section>
+
+  <section class="section-grid">
+    <article class="panel">
+      <h3>Store Information</h3>
+      <p><strong>Hours:</strong> Monday to Sunday, 9:00 AM to 9:00 PM</p>
+      <p><strong>Email:</strong> hello@lasucrette.ph</p>
+      <p><strong>Phone:</strong> 0917 000 0000</p>
+      <p><strong>Address:</strong> 12 Sweet Street, Metro Manila</p>
+    </article>
+
+    <article class="panel">
+      <h3>Message Us</h3>
+      <form class="form-stack" onsubmit="event.preventDefault(); showMessage('Message sent successfully.');">
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email address" required>
+        <textarea rows="5" placeholder="Tell us how we can help" required></textarea>
+        <button type="submit" class="bubble-btn">Send Message</button>
+      </form>
+    </article>
+  </section>
+</main>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()">X</button>
+  </div>
+  <div id="sidebarCartItems"></div>
+  <h4 id="sidebarTotal"></h4>
+  <button class="bubble-btn" onclick="goToCartPage()">Checkout</button>
+</div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>La Sucrette</h3>
+      <p>Fresh cakes, pastries, and drinks crafted for your celebrations.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <a href="musttry.html">Pastries</a>
+      <a href="beverages.html">Beverages</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+    <div class="footer-newsletter-col">
+      <h3>Newsletter</h3>
+      <p>Get sweet deals, new drops, and event updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); showMessage('Subscribed!');">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="bubble-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-social-links">
+    <a class="social-icon" href="#" aria-label="Facebook" title="Facebook">f</a>
+    <a class="social-icon" href="#" aria-label="Instagram" title="Instagram">ig</a>
+    <a class="social-icon" href="#" aria-label="TikTok" title="TikTok">tt</a>
+  </div>
+  <p class="footer-note">© 2026 La Sucrette. All rights reserved.</p>
+</footer>
+</body>
+</html>
+
+
+
+
+

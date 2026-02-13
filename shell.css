@@ -1,0 +1,193 @@
+﻿:root {
+  --shell-bg: #f6f1e8;
+  --shell-text: #382619;
+  --shell-dark: #2a170b;
+  --shell-accent: #d58f4f;
+  --shell-border: #eadcc8;
+}
+
+.app-announcement {
+  background: #4a2f1c;
+  color: #fff8ef;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 10px 16px;
+}
+
+.app-nav {
+  background: #fefbf6;
+  border-bottom: 1px solid var(--shell-border);
+  padding: 14px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.app-nav-left,
+.app-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-nav a {
+  text-decoration: none;
+  color: var(--shell-text);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.app-nav a:hover {
+  color: #b06932;
+}
+
+.app-brand {
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.profile-mini {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f0d2b0;
+  border: 1px solid #d8b089;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #42250f;
+}
+
+.app-orders-wrap {
+  position: relative;
+}
+
+.app-orders-btn {
+  border: 1px solid #d9be9f;
+  background: #fffaf4;
+  color: #42250f;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.app-orders-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 320px;
+  background: #fff;
+  border: 1px solid #eadcc8;
+  border-radius: 12px;
+  box-shadow: 0 16px 26px rgba(0,0,0,0.14);
+  padding: 12px;
+  display: none;
+  z-index: 100;
+}
+
+.app-orders-menu.active {
+  display: block;
+}
+
+.orders-group-title {
+  margin: 8px 0;
+  font-size: 11px;
+  color: #6c513d;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.order-menu-item {
+  width: 100%;
+  border: 1px solid #f0e2d1;
+  border-radius: 9px;
+  background: #fff;
+  text-align: left;
+  padding: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.order-menu-item:hover {
+  border-color: #d9be9f;
+  background: #fff8ef;
+}
+
+.order-menu-item small {
+  display: block;
+  color: #6d5a49;
+}
+
+.orders-empty {
+  margin: 0;
+  color: #6d5a49;
+  font-size: 13px;
+}
+
+.orders-view-all {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.track-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+.tracking-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+
+.track-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  padding: 18px;
+}
+
+.order-list-card h4 {
+  margin: 0 0 10px;
+}
+
+.order-history-item {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.order-history-item:hover {
+  background: #fff8ef;
+}
+
+@media (max-width: 900px) {
+  .app-nav {
+    flex-wrap: wrap;
+  }
+
+  .tracking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-orders-menu {
+    width: 280px;
+  }
+}

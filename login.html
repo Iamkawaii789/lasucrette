@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Login - La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+</head>
+<body class="auth-shell">
+<div class="auth-panel">
+  <h1>Welcome Back</h1>
+  <p>Sign in to continue your order and track deliveries.</p>
+
+  <input id="logUser" placeholder="Username" required>
+  <input id="logPass" type="password" placeholder="Password" required>
+
+  <button class="auth-cta auth-btn" onclick="login()">Login</button>
+
+  <p class="auth-link-line">New here? <a href="register.html">Create an account</a></p>
+</div>
+<div id="cartMessage" class="toast"></div>
+</body>
+</html>
+

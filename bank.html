@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Bank Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bank-body">
+
+<div class="bank-container">
+
+  <!-- STEP 1 -->
+  <div id="bank-step1">
+
+    <select id="bankSelect">
+      <option value="">Select Bank</option>
+      <option>BDO</option>
+      <option>BPI</option>
+      <option>Metrobank</option>
+      <option>Landbank</option>
+      <option>Security Bank</option>
+    </select>
+
+    <input id="bankUser" placeholder="Username">
+    <input id="bankPass" type="password" placeholder="Password">
+
+    <button onclick="bankToOTP()" class="bank-btn">
+      Login
+    </button>
+
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="bank-step2" style="display:none;">
+
+    <input id="bankOTP" placeholder="Enter OTP">
+    <button onclick="bankToPIN()" class="bank-btn">
+      Verify OTP
+    </button>
+
+  </div>
+
+  <!-- STEP 3 -->
+ <div id="bank-step3" style="display:none;">
+
+  <input id="bankPIN" type="password" placeholder="Enter PIN">
+
+  <p id="bankTotalText" style="margin:15px 0;font-weight:bold;"></p>
+
+  <button onclick="bankConfirm()" class="bank-btn">
+    Pay Now
+  </button>
+
+</div>
+
+<div id="bank-success" style="display:none;text-align:center;">
+  <div class="spinner"></div>
+  <h3>Processing Payment...</h3>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

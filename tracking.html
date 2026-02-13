@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Tracking - La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+<script src="app-shell.js"></script>
+</head>
+<body>
+<div id="cartMessage" class="toast"></div>
+<nav></nav>
+
+<main class="page-container">
+  <section class="page-head">
+    <p class="page-kicker">Live Status</p>
+    <h1>Track Your Order</h1>
+    <p id="heroStatus">Your rider is on the way. We will keep this page updated in real time.</p>
+  </section>
+
+  <section class="track-layout track-layout-single">
+    <article class="panel">
+      <h3>Current Delivery</h3>
+      <div class="progress-section track-progress">
+        <div class="progress-circle">
+          <div class="circle-inner" id="progressPercent">0%</div>
+        </div>
+        <p id="progressStatus">Preparing your order...</p>
+      </div>
+
+      <section class="track-rider-block">
+        <h4>Rider</h4>
+        <div class="rider-top-row">
+          <div id="trackingRiderDetails" class="rider-card"></div>
+          <button class="bubble-btn rider-chat-btn" onclick="openChat()">Chat Rider</button>
+        </div>
+      </section>
+
+      <h4>Order Details</h4>
+      <div id="trackingMeta" class="track-meta"></div>
+
+      <h4>Items</h4>
+      <div id="trackingItems" class="track-list"></div>
+
+      <h4>Payment Method</h4>
+      <div id="trackingPayment"></div>
+    </article>
+  </section>
+</main>
+
+<div id="chatModal" class="modal">
+  <div class="modal-content chat-modal-content">
+    <div class="chat-modal-head">
+      <h3>Chat with Rider</h3>
+      <p>Live support for your current delivery</p>
+    </div>
+    <div id="chatMessages" class="chat-box"></div>
+    <input id="chatInput" placeholder="Type message...">
+    <div class="chat-actions">
+      <button class="bubble-btn" onclick="sendMessage()">Send</button>
+      <button class="close-btn" onclick="closeChat()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()">X</button>
+  </div>
+  <div id="sidebarCartItems"></div>
+  <h4 id="sidebarTotal"></h4>
+  <button class="bubble-btn" onclick="goToCartPage()">Checkout</button>
+</div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>La Sucrette</h3>
+      <p>Fresh cakes, pastries, and drinks crafted for your celebrations.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <a href="musttry.html">Pastries</a>
+      <a href="beverages.html">Beverages</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+    <div class="footer-newsletter-col">
+      <h3>Newsletter</h3>
+      <p>Get sweet deals, new drops, and event updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); showMessage('Subscribed!');">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="bubble-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-social-links">
+    <a class="social-icon" href="#" aria-label="Facebook" title="Facebook">f</a>
+    <a class="social-icon" href="#" aria-label="Instagram" title="Instagram">ig</a>
+    <a class="social-icon" href="#" aria-label="TikTok" title="TikTok">tt</a>
+  </div>
+  <p class="footer-note">© 2026 La Sucrette. All rights reserved.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof simulateProgress === "function") {
+    simulateProgress();
+  }
+});
+</script>
+</body>
+</html>
+
+
+
+
+

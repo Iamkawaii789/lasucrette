@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Register - La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+</head>
+<body class="auth-shell">
+<div class="auth-panel">
+  <h1>Create Account</h1>
+  <p>Join La Sucrette to order faster and track every delivery.</p>
+
+  <div class="auth-row">
+    <input id="regFirstName" placeholder="First Name" required>
+    <input id="regLastName" placeholder="Last Name" required>
+  </div>
+  <input id="regUser" placeholder="Username" required>
+  <input id="regPass" type="password" placeholder="Password" required>
+
+  <button class="auth-cta auth-btn" onclick="register()">Register</button>
+
+  <p class="auth-link-line">Already have an account? <a href="login.html">Login</a></p>
+</div>
+<div id="cartMessage" class="toast"></div>
+</body>
+</html>
+

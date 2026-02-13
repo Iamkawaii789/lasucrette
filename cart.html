@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Cart - La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+<script src="app-shell.js"></script>
+</head>
+<body>
+<div id="cartMessage" class="toast"></div>
+<nav></nav>
+
+<main class="page-container">
+  <section class="page-head">
+    <p class="page-kicker">Your Order</p>
+    <h1>Cart & Delivery Setup</h1>
+    <p>Review your items, set delivery details, choose schedule, and apply promo codes before checkout.</p>
+  </section>
+
+  <section class="cart-layout-modern">
+    <article class="panel">
+      <h3>Cart Items</h3>
+      <div id="cartItems"></div>
+    </article>
+
+    <aside class="panel">
+      <div class="form-stack">
+        <button class="bubble-btn" onclick="openAddressModal()">Add Delivery Address</button>
+        <div id="addressPreview" class="info-note"></div>
+
+        <h4>Delivery Schedule</h4>
+        <select id="deliverySpeed">
+          <option value="standard">Standard Delivery (40-45 min)</option>
+          <option value="priority">Priority Delivery (20-30 min + extra fee)</option>
+        </select>
+        <select id="deliveryType" onchange="toggleDeliveryScheduleInput()">
+          <option value="asap">As soon as possible</option>
+          <option value="scheduled">Schedule a time</option>
+        </select>
+        <input id="deliveryDatetime" type="datetime-local">
+        <button class="bubble-btn" onclick="saveDeliverySchedule()">Save Schedule</button>
+        <div id="deliverySchedulePreview" class="info-note"></div>
+
+        <h4>Promo Code</h4>
+        <div class="inline-field">
+          <input id="promoCodeInput" type="text" placeholder="Enter promo code">
+          <button class="bubble-btn" onclick="applyPromoCode()">Apply</button>
+        </div>
+        <button class="close-btn" onclick="clearPromoCode()">Remove Promo</button>
+        <div id="promoPreview" class="info-note"></div>
+
+        <h3 id="total"></h3>
+        <button id="checkoutBtn" class="bubble-btn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div id="addressModal" class="modal">
+  <div class="modal-content">
+    <h3>Delivery Details</h3>
+    <div class="form-stack">
+      <input id="address" placeholder="Full Address">
+      <input id="city" placeholder="City">
+      <input id="contact" placeholder="Contact Number">
+      <textarea id="instructions" rows="3" placeholder="Rider Instructions (optional)"></textarea>
+      <button onclick="saveDeliveryDetails()" class="bubble-btn">Save Address</button>
+      <button onclick="closeAddressModal()" class="close-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()">X</button>
+  </div>
+  <div id="sidebarCartItems"></div>
+  <h4 id="sidebarTotal"></h4>
+  <button class="bubble-btn" onclick="goToCartPage()">Checkout</button>
+</div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>La Sucrette</h3>
+      <p>Fresh cakes, pastries, and drinks crafted for your celebrations.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <a href="musttry.html">Pastries</a>
+      <a href="beverages.html">Beverages</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+    <div class="footer-newsletter-col">
+      <h3>Newsletter</h3>
+      <p>Get sweet deals, new drops, and event updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); showMessage('Subscribed!');">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="bubble-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-social-links">
+    <a class="social-icon" href="#" aria-label="Facebook" title="Facebook">f</a>
+    <a class="social-icon" href="#" aria-label="Instagram" title="Instagram">ig</a>
+    <a class="social-icon" href="#" aria-label="TikTok" title="TikTok">tt</a>
+  </div>
+  <p class="footer-note">© 2026 La Sucrette. All rights reserved.</p>
+</footer>
+
+<script>
+displayCart();
+</script>
+</body>
+</html>
+
+
+
+
+

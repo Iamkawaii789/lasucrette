@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout - La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+<script src="app-shell.js"></script>
+</head>
+<body>
+<div id="cartMessage" class="toast"></div>
+<nav></nav>
+
+<main class="page-container">
+  <section class="page-head">
+    <p class="page-kicker">Final Step</p>
+    <h1>Select Payment Method</h1>
+    <p>Review your full order summary and complete payment using your preferred option.</p>
+  </section>
+
+  <section class="section-grid">
+    <article class="panel">
+      <h3>Order Summary</h3>
+      <div id="checkoutSummary"></div>
+    </article>
+
+    <article class="panel">
+      <h3>Payment Options</h3>
+      <div class="checkout-options checkout-options-modern">
+        <button class="bubble-btn payment-option-btn" data-payment-btn="gcash" onclick="togglePaymentPanel('gcash')">QRPH</button>
+        <button class="bubble-btn payment-option-btn" data-payment-btn="bank" onclick="togglePaymentPanel('bank')">Bank</button>
+        <button class="bubble-btn payment-option-btn" data-payment-btn="card" onclick="togglePaymentPanel('card')">Credit Card</button>
+      </div>
+      <div class="payment-mini-panels">
+        <div class="payment-mini-panel" data-payment-panel="gcash">
+          <h4>QRPH Payment</h4>
+          <p>Pay using your QRPH e-wallet account. You will continue to secure verification.</p>
+          <div class="form-stack">
+            <input id="inlineGcashNumber" type="tel" placeholder="Mobile number (11 digits)">
+            <button class="bubble-btn" onclick="submitInlinePayment('gcash')">Continue with QRPH</button>
+          </div>
+        </div>
+
+        <div class="payment-mini-panel" data-payment-panel="bank">
+          <h4>Bank Transfer</h4>
+          <p>Login to your bank securely to authorize this payment.</p>
+          <div class="form-stack">
+            <select id="inlineBankName">
+              <option value="">Select bank</option>
+              <option>BDO</option>
+              <option>BPI</option>
+              <option>Metrobank</option>
+              <option>Landbank</option>
+              <option>Security Bank</option>
+            </select>
+            <input id="inlineBankUser" placeholder="Online banking username">
+            <button class="bubble-btn" onclick="submitInlinePayment('bank')">Continue with Bank</button>
+          </div>
+        </div>
+
+        <div class="payment-mini-panel" data-payment-panel="card">
+          <h4>Credit Card</h4>
+          <p>Enter basic card info then continue to secure OTP verification.</p>
+          <div class="form-stack">
+            <input id="inlineCardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+            <div class="inline-field">
+              <input id="inlineCardExpiry" placeholder="MM/YY" maxlength="5">
+              <input id="inlineCardCVV" placeholder="CVV" maxlength="4">
+            </div>
+            <button class="bubble-btn" onclick="submitInlinePayment('card')">Continue with Card</button>
+          </div>
+        </div>
+      </div>
+      <p class="info-note">Tap a payment option above, complete verification below, and pay without leaving checkout.</p>
+      <div id="inlinePaymentFlow" class="payment-flow-card" aria-live="polite"></div>
+    </article>
+  </section>
+</main>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()">X</button>
+  </div>
+  <div id="sidebarCartItems"></div>
+  <h4 id="sidebarTotal"></h4>
+  <button class="bubble-btn" onclick="goToCartPage()">Checkout</button>
+</div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>La Sucrette</h3>
+      <p>Fresh cakes, pastries, and drinks crafted for your celebrations.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <a href="musttry.html">Pastries</a>
+      <a href="beverages.html">Beverages</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+    <div class="footer-newsletter-col">
+      <h3>Newsletter</h3>
+      <p>Get sweet deals, new drops, and event updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); showMessage('Subscribed!');">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="bubble-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-social-links">
+    <a class="social-icon" href="#" aria-label="Facebook" title="Facebook">f</a>
+    <a class="social-icon" href="#" aria-label="Instagram" title="Instagram">ig</a>
+    <a class="social-icon" href="#" aria-label="TikTok" title="TikTok">tt</a>
+  </div>
+  <p class="footer-note">© 2026 La Sucrette. All rights reserved.</p>
+</footer>
+</body>
+</html>
+
+
+
+
+

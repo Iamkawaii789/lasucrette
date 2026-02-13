@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>QRPH Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="gcash-body">
+
+<div class="gcash-container">
+
+  <h2>QRPH Secure Payment</h2>
+
+ <div id="gcash-step1" class="gcash-step active">
+  <input id="gcashNumber" placeholder="Mobile Number">
+  <button onclick="gcashToOTP()">Continue</button>
+</div>
+
+<div id="gcash-step2" class="gcash-step">
+
+  <p>A 6-digit code has been sent to your mobile number</p>
+
+  <div class="otp-container">
+    <input maxlength="1" class="otp-input">
+    <input maxlength="1" class="otp-input">
+    <input maxlength="1" class="otp-input">
+    <input maxlength="1" class="otp-input">
+    <input maxlength="1" class="otp-input">
+    <input maxlength="1" class="otp-input">
+  </div>
+
+  <button onclick="gcashVerifyOTP()">Verify OTP</button>
+
+</div>
+
+<div id="gcash-step3" class="gcash-step">
+
+  <input id="gcashMPIN" placeholder="Enter MPIN" maxlength="4">
+
+  <h3 id="gcashAmountText"></h3>
+
+  <button onclick="gcashConfirm()">Pay Now</button>
+
+</div>
+
+<div id="gcash-success" style="display:none;text-align:center;">
+  <div class="spinner"></div>
+  <h3>Processing Payment...</h3>
+</div>
+
+  <!-- SUCCESS -->
+  <div id="gcash-success" style="display:none;">
+    <h3>Payment Successful ðŸŽ‰</h3>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

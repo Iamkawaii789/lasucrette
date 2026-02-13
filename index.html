@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+<script src="app-shell.js"></script>
+<script>
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  localStorage.setItem("redirectAfterLogin", window.location.href);
+  window.location.href = "login.html";
+}
+</script>
+</head>
+<body class="home-page">
+<div id="cartMessage" class="toast"></div>
+<header class="site-header">
+  <div class="announcement-bar">
+    Order by 7 PM for same-day delivery in Metro Manila.
+  </div>
+
+  <nav class="main-nav">
+    <a class="brand" href="index.html">La Sucrette</a>
+    <div class="nav-links">
+      <a href="musttry.html">Pastries</a>
+      <a href="beverages.html">Beverages</a>
+      <a href="profile.html">My Profile</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-banner">
+    <div class="hero-copy fade-in">
+      <p class="eyebrow">Handcrafted Daily</p>
+      <h1>Celebration cakes and pastries for every occasion</h1>
+      <p>
+        From cafe favorites to custom creations, discover your next sweet
+        moment with La Sucrette.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="musttry.html">Shop Pastries</a>
+        <a class="btn btn-outline" href="beverages.html">Explore Drinks</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="musttry-highlight">
+    <div class="musttry-copy">
+      <p class="musttry-kicker">Must-Try Selection</p>
+      <h2>Top picks people keep reordering</h2>
+      <p>
+        Start with our most-loved pastries, chosen for flavor, freshness, and
+        perfect pairings with your favorite drinks.
+      </p>
+      <a class="btn btn-primary" href="#musttry-list">See Must-Try Menu</a>
+    </div>
+    <div class="musttry-list">
+      <a href="musttry.html" class="musttry-item">
+        <strong>Croissant</strong>
+        <span>Flaky layers, baked fresh daily</span>
+      </a>
+      <a href="musttry.html" class="musttry-item">
+        <strong>Chocolate Cake Slice</strong>
+        <span>Rich chocolate sponge and smooth finish</span>
+      </a>
+      <a href="musttry.html" class="musttry-item">
+        <strong>Brownies</strong>
+        <span>Dense, fudgy bites for cocoa lovers</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-ordering-wrap" id="musttry-list">
+    <div class="home-ordering-head">
+      <p class="musttry-kicker">Order Now</p>
+      <h2>Must-Try Favorites</h2>
+      <p>Quick order our must-try pastries and beverages directly from the homepage.</p>
+    </div>
+
+    <h3 class="home-ordering-subtitle">Pastries</h3>
+    <div class="catalog-grid">
+      <article class="catalog-card product-card"
+        data-name="Croissant"
+        data-price="120"
+        data-image="https://placehold.co/600x450/f3e1cb/5a3b24?text=Croissant"
+        data-description="Flaky, buttery layers baked fresh every morning.">
+        <img src="https://placehold.co/600x450/f3e1cb/5a3b24?text=Croissant" alt="Croissant" onclick="openProductModal(this.closest('.product-card'))">
+        <div class="catalog-body">
+          <h3>Croissant</h3>
+          <p>Classic flaky pastry with deep buttery flavor.</p>
+          <p class="catalog-price">PHP 120.00</p>
+          <div class="catalog-actions">
+            <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+            <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="catalog-card product-card"
+        data-name="Tiramisu"
+        data-price="190"
+        data-image="https://placehold.co/600x450/e8d8c8/5c3a24?text=Tiramisu"
+        data-description="Coffee-soaked layers with cream and cocoa finish.">
+        <img src="https://placehold.co/600x450/e8d8c8/5c3a24?text=Tiramisu" alt="Tiramisu" onclick="openProductModal(this.closest('.product-card'))">
+        <div class="catalog-body">
+          <h3>Tiramisu</h3>
+          <p>Creamy, coffee-rich dessert with cocoa dusting.</p>
+          <p class="catalog-price">PHP 190.00</p>
+          <div class="catalog-actions">
+            <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+            <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="catalog-card product-card"
+        data-name="Chocolate Cake Slice"
+        data-price="150"
+        data-image="https://placehold.co/600x450/e3d2c6/4e3222?text=Chocolate+Cake+Slice"
+        data-description="Moist chocolate sponge layered with rich frosting.">
+        <img src="https://placehold.co/600x450/e3d2c6/4e3222?text=Chocolate+Cake+Slice" alt="Chocolate Cake Slice" onclick="openProductModal(this.closest('.product-card'))">
+        <div class="catalog-body">
+          <h3>Chocolate Cake Slice</h3>
+          <p>Rich, moist slice topped with chocolate glaze.</p>
+          <p class="catalog-price">PHP 150.00</p>
+          <div class="catalog-actions">
+            <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+            <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="catalog-card product-card"
+        data-name="Brownies"
+        data-price="130"
+        data-image="https://placehold.co/600x450/e0d1bf/4f3524?text=Brownies"
+        data-description="Fudgy chocolate squares with deep cocoa flavor.">
+        <img src="https://placehold.co/600x450/e0d1bf/4f3524?text=Brownies" alt="Brownies" onclick="openProductModal(this.closest('.product-card'))">
+        <div class="catalog-body">
+          <h3>Brownies</h3>
+          <p>Dense, fudgy bites that are perfect for sharing.</p>
+          <p class="catalog-price">PHP 130.00</p>
+          <div class="catalog-actions">
+            <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+            <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="home-ordering-subtitle">Beverages</h3>
+    <div class="catalog-grid">
+      <article class="catalog-card product-card"
+        data-name="Iced Caramel Macchiato"
+        data-price="145"
+        data-image="https://placehold.co/600x450/e7dbc9/6a4b2c?text=Iced+Caramel+Macchiato"
+        data-description="Iced espresso, milk, and caramel drizzle.">
+        <img src="https://placehold.co/600x450/e7dbc9/6a4b2c?text=Iced+Caramel+Macchiato" alt="Iced Caramel Macchiato" onclick="openProductModal(this.closest('.product-card'))">
+        <div class="catalog-body">
+          <h3>Iced Caramel Macchiato</h3>
+          <p>Sweet caramel finish with bold espresso notes.</p>
+          <p class="catalog-price">PHP 145.00</p>
+          <div class="catalog-actions">
+            <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+            <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="catalog-card product-card"
+        data-name="Hot Chocolate"
+        data-price="130"
+        data-image="https://placehold.co/600x450/e3d2c6/4a3023?text=Hot+Chocolate"
+        data-description="Silky chocolate drink topped with fresh cream.">
+        <img src="https://placehold.co/600x450/e3d2c6/4a3023?text=Hot+Chocolate" alt="Hot Chocolate" onclick="openProductModal(this.closest('.product-card'))">
+        <div class="catalog-body">
+          <h3>Hot Chocolate</h3>
+          <p>Rich cocoa comfort in every sip.</p>
+          <p class="catalog-price">PHP 130.00</p>
+          <div class="catalog-actions">
+            <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+            <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="catalog-card product-card"
+        data-name="Cappucino"
+        data-price="135"
+        data-image="https://placehold.co/600x450/ddd6cc/4f3c2f?text=Cappucino"
+        data-description="Balanced espresso, steamed milk, and smooth foam.">
+        <img src="https://placehold.co/600x450/ddd6cc/4f3c2f?text=Cappucino" alt="Cappucino" onclick="openProductModal(this.closest('.product-card'))">
+        <div class="catalog-body">
+          <h3>Cappucino</h3>
+          <p>Classic espresso drink with creamy foam texture.</p>
+          <p class="catalog-price">PHP 135.00</p>
+          <div class="catalog-actions">
+            <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+            <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-copy">
+      <h2>Welcome to La Sucrette</h2>
+      <p>
+        We bake pastries and desserts that turn simple days into celebrations.
+        Every box is made fresh, packed with care, and delivered with the same
+        warmth you would feel in our store.
+      </p>
+      <a class="btn btn-primary" href="contact.html">Visit Us</a>
+    </div>
+    <div class="story-image" aria-hidden="true"></div>
+  </section>
+
+  <section class="promo-strip">
+    <h2>The Perfect Gift, Delivered</h2>
+    <p>
+      Send sweet treats for birthdays, thank-you surprises, and special dates.
+    </p>
+    <a class="btn btn-outline" href="cart.html">Start Your Order</a>
+  </section>
+
+  <section class="reviews-section">
+    <h2>Customer Reviews</h2>
+    <div class="reviews-carousel" id="reviewsCarousel">
+      <div class="reviews-track" id="reviewsTrack">
+        <article class="review-card">
+          <p class="review-quote">Best pastries in town. Everything tastes fresh and premium.</p>
+          <p class="review-meta">Alyssa M. • ★★★★★</p>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">The croissant and hot chocolate combo is perfect. Fast delivery too.</p>
+          <p class="review-meta">Carlo T. • ★★★★★</p>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">Packaging is elegant and the cakes arrive in great condition.</p>
+          <p class="review-meta">Jean P. • ★★★★☆</p>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">Love the must-try menu. The ordering flow is smooth and easy.</p>
+          <p class="review-meta">Mika D. • ★★★★★</p>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">Great quality drinks and pastries. Very consistent every order.</p>
+          <p class="review-meta">Rafi L. • ★★★★★</p>
+        </article>
+      </div>
+      <div class="reviews-dots" id="reviewsDots">
+        <button class="active" aria-label="Review 1" onclick="setReviewSlide(0)"></button>
+        <button aria-label="Review 2" onclick="setReviewSlide(1)"></button>
+        <button aria-label="Review 3" onclick="setReviewSlide(2)"></button>
+        <button aria-label="Review 4" onclick="setReviewSlide(3)"></button>
+        <button aria-label="Review 5" onclick="setReviewSlide(4)"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="productModal" class="modal">
+  <div class="modal-content product-modal">
+    <button class="close-btn" onclick="closeProductModal()">X</button>
+    <div class="product-modal-body">
+      <div class="product-modal-image-wrapper">
+        <img id="modalProductImage" alt="">
+      </div>
+      <div class="product-modal-info">
+        <div class="product-modal-head">
+          <span id="modalProductTag" class="product-pill">Freshly Made</span>
+          <span id="modalProductStock" class="product-pill muted">Available Today</span>
+        </div>
+        <h2 id="modalProductName"></h2>
+        <p id="modalProductPrice"></p>
+        <p id="modalProductDescription"></p>
+        <ul id="modalProductFacts" class="product-fact-list"></ul>
+        <div class="qty-control modal-qty">
+          <span class="modal-qty-label">Quantity</span>
+          <button onclick="changeModalQty(-1)">-</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeModalQty(1)">+</button>
+        </div>
+        <div class="product-modal-actions">
+          <button onclick="modalAddToCart()">Add to Cart</button>
+          <button class="bubble-btn" onclick="modalBuyNow()">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()">X</button>
+  </div>
+  <div id="sidebarCartItems"></div>
+  <h4 id="sidebarTotal"></h4>
+  <button class="bubble-btn" onclick="goToCartPage()">Checkout</button>
+</div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>La Sucrette</h3>
+      <p>Fresh cakes, pastries, and drinks crafted for your celebrations.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <a href="musttry.html">Pastries</a>
+      <a href="beverages.html">Beverages</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+    <div class="footer-newsletter-col">
+      <h3>Newsletter</h3>
+      <p>Get sweet deals, new drops, and event updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); showMessage('Subscribed!');">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="bubble-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-social-links">
+    <a class="social-icon" href="#" aria-label="Facebook" title="Facebook">f</a>
+    <a class="social-icon" href="#" aria-label="Instagram" title="Instagram">ig</a>
+    <a class="social-icon" href="#" aria-label="TikTok" title="TikTok">tt</a>
+  </div>
+  <p class="footer-note">© 2026 La Sucrette. All rights reserved.</p>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Beverages - La Sucrette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="modern.css">
+<script src="script.js"></script>
+<script src="app-shell.js"></script>
+<script>
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  localStorage.setItem("redirectAfterLogin", window.location.href);
+  window.location.href = "login.html";
+}
+</script>
+</head>
+<body>
+<div id="cartMessage" class="toast"></div>
+<nav></nav>
+
+<main class="page-container">
+  <section class="page-head">
+    <p class="page-kicker">Cafe Drinks</p>
+    <h1>Beverages</h1>
+    <p>Browse the full beverages lineup we are currently selling.</p>
+  </section>
+
+  <section class="catalog-grid">
+    <article class="catalog-card product-card" data-name="Iced & Hot Americano" data-price="110" data-image="https://placehold.co/600x450/ddd6cc/4f3c2f?text=Iced+%26+Hot+Americano" data-description="Bold espresso base available iced or hot.">
+      <img src="https://placehold.co/600x450/ddd6cc/4f3c2f?text=Iced+%26+Hot+Americano" alt="Iced & Hot Americano" onclick="openProductModal(this.closest('.product-card'))">
+      <div class="catalog-body">
+        <h3>Iced & Hot Americano</h3>
+        <p>Clean, strong coffee with bright aroma.</p>
+        <p class="catalog-price">PHP 110.00</p>
+        <div class="catalog-actions">
+          <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+          <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="catalog-card product-card" data-name="Matcha Latte" data-price="140" data-image="https://placehold.co/600x450/dce7d4/3d5a34?text=Matcha+Latte" data-description="Earthy matcha balanced with creamy milk.">
+      <img src="https://placehold.co/600x450/dce7d4/3d5a34?text=Matcha+Latte" alt="Matcha Latte" onclick="openProductModal(this.closest('.product-card'))">
+      <div class="catalog-body">
+        <h3>Matcha Latte</h3>
+        <p>Smooth matcha with mellow milk finish.</p>
+        <p class="catalog-price">PHP 140.00</p>
+        <div class="catalog-actions">
+          <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+          <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="catalog-card product-card" data-name="White Frappucino" data-price="155" data-image="https://placehold.co/600x450/e9e2d8/5b4c3e?text=White+Frappucino" data-description="Creamy blended coffee drink with smooth finish.">
+      <img src="https://placehold.co/600x450/e9e2d8/5b4c3e?text=White+Frappucino" alt="White Frappucino" onclick="openProductModal(this.closest('.product-card'))">
+      <div class="catalog-body">
+        <h3>White Frappucino</h3>
+        <p>Blended creamy coffee for a refreshing sweet sip.</p>
+        <p class="catalog-price">PHP 155.00</p>
+        <div class="catalog-actions">
+          <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+          <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="catalog-card product-card" data-name="Iced Caramel Macchiato" data-price="145" data-image="https://placehold.co/600x450/e7dbc9/6a4b2c?text=Iced+Caramel+Macchiato" data-description="Iced espresso, milk, and caramel drizzle.">
+      <img src="https://placehold.co/600x450/e7dbc9/6a4b2c?text=Iced+Caramel+Macchiato" alt="Iced Caramel Macchiato" onclick="openProductModal(this.closest('.product-card'))">
+      <div class="catalog-body">
+        <h3>Iced Caramel Macchiato</h3>
+        <p>Sweet caramel finish with bold espresso notes.</p>
+        <p class="catalog-price">PHP 145.00</p>
+        <div class="catalog-actions">
+          <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+          <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="catalog-card product-card" data-name="Hot Chocolate" data-price="130" data-image="https://placehold.co/600x450/e3d2c6/4a3023?text=Hot+Chocolate" data-description="Silky chocolate drink topped with fresh cream.">
+      <img src="https://placehold.co/600x450/e3d2c6/4a3023?text=Hot+Chocolate" alt="Hot Chocolate" onclick="openProductModal(this.closest('.product-card'))">
+      <div class="catalog-body">
+        <h3>Hot Chocolate</h3>
+        <p>Rich cocoa comfort in every sip.</p>
+        <p class="catalog-price">PHP 130.00</p>
+        <div class="catalog-actions">
+          <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+          <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="catalog-card product-card" data-name="Cappucino" data-price="135" data-image="https://placehold.co/600x450/ddd6cc/4f3c2f?text=Cappucino" data-description="Balanced espresso, steamed milk, and smooth foam.">
+      <img src="https://placehold.co/600x450/ddd6cc/4f3c2f?text=Cappucino" alt="Cappucino" onclick="openProductModal(this.closest('.product-card'))">
+      <div class="catalog-body">
+        <h3>Cappucino</h3>
+        <p>Classic espresso drink with creamy foam texture.</p>
+        <p class="catalog-price">PHP 135.00</p>
+        <div class="catalog-actions">
+          <button onclick="quickAddToCart(this.closest('.product-card'))">Add to Cart</button>
+          <button class="bubble-btn" onclick="openProductModal(this.closest('.product-card'))">View</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div id="productModal" class="modal">
+  <div class="modal-content product-modal">
+    <button class="close-btn" onclick="closeProductModal()">X</button>
+    <div class="product-modal-body">
+      <div class="product-modal-image-wrapper">
+        <img id="modalProductImage" alt="">
+      </div>
+      <div class="product-modal-info">
+        <div class="product-modal-head">
+          <span id="modalProductTag" class="product-pill">Freshly Made</span>
+          <span id="modalProductStock" class="product-pill muted">Available Today</span>
+        </div>
+        <h2 id="modalProductName"></h2>
+        <p id="modalProductPrice"></p>
+        <p id="modalProductDescription"></p>
+        <ul id="modalProductFacts" class="product-fact-list"></ul>
+        <div class="qty-control modal-qty">
+          <span class="modal-qty-label">Quantity</span>
+          <button onclick="changeModalQty(-1)">-</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeModalQty(1)">+</button>
+        </div>
+        <div class="product-modal-actions">
+          <button onclick="modalAddToCart()">Add to Cart</button>
+          <button class="bubble-btn" onclick="modalBuyNow()">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="closeCart()">X</button>
+  </div>
+  <div id="sidebarCartItems"></div>
+  <h4 id="sidebarTotal"></h4>
+  <button class="bubble-btn" onclick="goToCartPage()">Checkout</button>
+</div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>La Sucrette</h3>
+      <p>Fresh cakes, pastries, and drinks crafted for your celebrations.</p>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <a href="musttry.html">Pastries</a>
+      <a href="beverages.html">Beverages</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+    <div class="footer-newsletter-col">
+      <h3>Newsletter</h3>
+      <p>Get sweet deals, new drops, and event updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); showMessage('Subscribed!');">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="bubble-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-social-links">
+    <a class="social-icon" href="#" aria-label="Facebook" title="Facebook">f</a>
+    <a class="social-icon" href="#" aria-label="Instagram" title="Instagram">ig</a>
+    <a class="social-icon" href="#" aria-label="TikTok" title="TikTok">tt</a>
+  </div>
+  <p class="footer-note">© 2026 La Sucrette. All rights reserved.</p>
+</footer>
+</body>
+</html>
